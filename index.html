@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Share Task – HTML Images – Year 7</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+/* ── hidden radios ── */
+input[type="radio"] { position:absolute; opacity:0; width:0; height:0; pointer-events:none; }
+
+/* ── MCQ answer options ── */
+label.opt {
+  display:block; font-family:'Lato',sans-serif; font-size:14pt;
+  padding:11px 18px; border:2px solid #d0d0d0; border-radius:6px;
+  background:#ffffff; color:#333333; cursor:pointer; margin-bottom:10px;
+  line-height:1.4; user-select:none; -webkit-user-select:none;
+}
+label.opt:hover { background:#e3f2fd; border-color:#007BA6; }
+
+/* ── feedback boxes ── */
+.fb { display:none; font-family:'Lato',sans-serif; font-size:14pt;
+      line-height:1.65; padding:14px 18px; border-radius:6px; margin-top:14px; }
+.fb-ok  { background:#e8f5e9; color:#1b5e20; border:1px solid #81c784; }
+.fb-bad { background:#ffebee; color:#7f0000; border:1px solid #ef9a9a; }
+.reveal-correct { display:none; }
+
+/* ══ MCQ CSS engine: correct = b ══ */
+#q_a:checked ~ .qbox label.opt,
+#q_b:checked ~ .qbox label.opt,
+#q_c:checked ~ .qbox label.opt,
+#q_d:checked ~ .qbox label.opt { pointer-events:none; cursor:default; }
+
+#q_b:checked ~ .qbox label[for="q_b"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q_b:checked ~ .qbox .fb-ok           { display:block; }
+#q_b:checked ~ .qbox .reveal-correct  { display:block; }
+
+#q_a:checked ~ .qbox label[for="q_a"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q_a:checked ~ .qbox label[for="q_b"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q_a:checked ~ .qbox .fb-bad-a        { display:block; }
+
+#q_c:checked ~ .qbox label[for="q_c"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q_c:checked ~ .qbox label[for="q_b"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q_c:checked ~ .qbox .fb-bad-c        { display:block; }
+
+#q_d:checked ~ .qbox label[for="q_d"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q_d:checked ~ .qbox label[for="q_b"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q_d:checked ~ .qbox .fb-bad-d        { display:block; }
+</style>
+</head>
+
+<body style="margin:0;padding:0;background:#f5f5f5;font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;">
+<div style="max-width:900px;margin:0 auto;padding:0 0 60px;">
+
+<!-- HEADER BANNER -->
+<div style="background:#007BA6;padding:28px 40px 24px;">
+  <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;color:rgba(255,255,255,0.72);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">
+    Year 7 Computer Science &nbsp;&middot;&nbsp; HTML
+  </div>
+  <div style="font-family:'Lato',sans-serif;font-size:22pt;font-weight:700;color:#ffffff;margin:0 0 5px;">
+    &#128257; Share Task &mdash; HTML Images
+  </div>
+  <div style="font-family:'Lato',sans-serif;font-size:13pt;color:rgba(255,255,255,0.88);">
+    Answer the question &nbsp;&middot;&nbsp; Check your answer
+  </div>
+  <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+    <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; ~5 minutes</span>
+    <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; 1 question</span>
+    <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; src, alt, width, align &amp; border</span>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div style="padding:36px 40px 0;">
+
+  <!-- Task label -->
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">Q</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">The Question</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;flex-shrink:0;">&#9733; Exam style</div>
+  </div>
+
+  <!-- Scenario box -->
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:18px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#007BA6;margin-bottom:10px;">Scenario</div>
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0;">
+      A Year 7 student is building their personal webpage. They add an image using the following HTML inside the <code style="font-family:'Courier New',monospace;background:#f0f0f0;padding:1px 6px;border-radius:3px;">&lt;body&gt;</code> of their page:
+    </p>
+  </div>
+
+  <!-- Code block -->
+  <div style="background:#1e1e2e;border-radius:6px;padding:16px 22px;margin-bottom:18px;overflow-x:auto;">
+    <code style="font-family:'Courier New',Courier,monospace;font-size:13pt;line-height:1.9;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">&lt;img</span>
+  <span style="color:#a6e3a1;">src</span>=<span style="color:#fab387;">"puppy.jpg"</span>
+  <span style="color:#a6e3a1;">alt</span>=<span style="color:#fab387;">"A small golden puppy on the grass"</span>
+  <span style="color:#a6e3a1;">width</span>=<span style="color:#fab387;">"200"</span>
+  <span style="color:#a6e3a1;">align</span>=<span style="color:#fab387;">"left"</span>
+  <span style="color:#a6e3a1;">border</span>=<span style="color:#fab387;">"3"</span><span style="color:#89b4fa;">&gt;</span>
+<span style="color:#89dceb;">&lt;p&gt;</span>This is my puppy Biscuit. He loves long walks and chasing squirrels.<span style="color:#89dceb;">&lt;/p&gt;</span></code>
+  </div>
+
+  <!-- Question card -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:4px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:12px;">&#10003; Check your understanding</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:6px;line-height:1.5;">Which option correctly describes what a browser will display when it reads this HTML?</div>
+    <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#555555;margin-bottom:16px;">Think carefully about what each attribute does before choosing your answer.</div>
+
+    <input type="radio" id="q_a" name="q">
+    <input type="radio" id="q_b" name="q">
+    <input type="radio" id="q_c" name="q">
+    <input type="radio" id="q_d" name="q">
+
+    <div class="qbox">
+
+      <!-- Option A -->
+      <label for="q_a" class="opt">
+        <span style="display:inline-block;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;border-radius:4px;padding:1px 9px;margin-right:10px;">A</span>
+        A 200-pixel-wide image with a solid 3-pixel border, positioned on the <strong>right</strong> side of the page with the paragraph text flowing down the left
+      </label>
+
+      <!-- Option B — CORRECT -->
+      <label for="q_b" class="opt">
+        <span style="display:inline-block;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;border-radius:4px;padding:1px 9px;margin-right:10px;">B</span>
+        A 200-pixel-wide image with a solid 3-pixel border, positioned on the <strong>left</strong> side of the page with the paragraph text flowing down the right
+      </label>
+
+      <!-- Option C -->
+      <label for="q_c" class="opt">
+        <span style="display:inline-block;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;border-radius:4px;padding:1px 9px;margin-right:10px;">C</span>
+        A 3-pixel-wide image with a solid 200-pixel border, positioned on the left side of the page
+      </label>
+
+      <!-- Option D -->
+      <label for="q_d" class="opt">
+        <span style="display:inline-block;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;border-radius:4px;padding:1px 9px;margin-right:10px;">D</span>
+        A 200-pixel-wide image with no border, centred on the page, with the paragraph text starting below the image
+      </label>
+
+      <!-- CORRECT: B -->
+      <div class="fb fb-ok">
+        &#10003; <strong>Correct!</strong> Here is how to read each attribute step by step:
+        <div class="reveal-correct">
+          <div style="overflow-x:auto;margin-top:12px;">
+            <table style="width:100%;border-collapse:collapse;font-family:'Lato',sans-serif;font-size:13pt;">
+              <thead>
+                <tr>
+                  <th style="background:#007BA6;color:#fff;padding:9px 14px;text-align:left;font-weight:700;border:1px solid #007BA6;">Attribute</th>
+                  <th style="background:#007BA6;color:#fff;padding:9px 14px;text-align:left;font-weight:700;border:1px solid #007BA6;">What it does</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:8px 14px;border:1px solid #d0d0d0;"><code style="font-family:'Courier New',monospace;">src="puppy.jpg"</code></td>
+                  <td style="padding:8px 14px;border:1px solid #d0d0d0;">Tells the browser which image file to fetch &mdash; looks for <strong>puppy.jpg</strong> in the same folder as the HTML file</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 14px;border:1px solid #d0d0d0;background:#f9f9f9;"><code style="font-family:'Courier New',monospace;">alt="A small golden puppy..."</code></td>
+                  <td style="padding:8px 14px;border:1px solid #d0d0d0;background:#f9f9f9;">Alternative text &mdash; shown if the image fails to load, read aloud by screen readers, indexed by search engines</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 14px;border:1px solid #d0d0d0;"><code style="font-family:'Courier New',monospace;">width="200"</code></td>
+                  <td style="padding:8px 14px;border:1px solid #d0d0d0;">Makes the image <strong>200 pixels wide</strong>. The browser scales the height automatically to keep proportions natural</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 14px;border:1px solid #d0d0d0;background:#f9f9f9;"><code style="font-family:'Courier New',monospace;">align="left"</code></td>
+                  <td style="padding:8px 14px;border:1px solid #d0d0d0;background:#f9f9f9;">Floats the image to the <strong>left</strong> side of the page. The paragraph text wraps down the <strong>right</strong> side of the image</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 14px;border:1px solid #d0d0d0;"><code style="font-family:'Courier New',monospace;">border="3"</code></td>
+                  <td style="padding:8px 14px;border:1px solid #d0d0d0;">Draws a <strong>solid black border</strong> 3 pixels thick all the way around the image</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Browser preview -->
+          <div style="margin-top:16px;">
+            <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;">What the browser actually shows:</div>
+            <div style="background:#ffffff;border:2px solid #d0d0d0;border-radius:6px;padding:18px 22px;min-height:90px;">
+              <div style="float:left;margin:0 18px 8px 0;">
+                <div style="width:90px;height:68px;background:#e3f2fd;border:3px solid #333;border-radius:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;">
+                  <span style="font-size:26px;">&#128054;</span>
+                  <span style="font-family:'Lato',sans-serif;font-size:8pt;font-weight:700;color:#007BA6;">puppy.jpg</span>
+                </div>
+              </div>
+              <p style="font-family:'Lato',sans-serif;font-size:13pt;color:#333;margin:0;line-height:1.65;">This is my puppy Biscuit. He loves long walks and chasing squirrels.</p>
+              <div style="clear:both;"></div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#1b5e20;">
+              <strong>Three key points to remember:</strong>
+              <ul style="margin:8px 0 0;padding-left:1.4em;line-height:1.8;">
+                <li><code style="font-family:'Courier New',monospace;">width</code> controls how many pixels wide the image is. Setting only <code style="font-family:'Courier New',monospace;">width</code> (not <code style="font-family:'Courier New',monospace;">height</code> too) keeps the image in its natural proportions.</li>
+                <li><code style="font-family:'Courier New',monospace;">align="left"</code> floats the image to the left &mdash; text wraps around the <strong>right</strong> side. Use <code style="font-family:'Courier New',monospace;">align="right"</code> to do the opposite.</li>
+                <li><code style="font-family:'Courier New',monospace;">border="3"</code> is the thickness in pixels &mdash; not the width. The image width is always controlled by the <code style="font-family:'Courier New',monospace;">width</code> attribute.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WRONG: A -->
+      <div class="fb fb-bad fb-bad-a">
+        &#10007; <strong>Not quite.</strong> The image <em>is</em> 200 pixels wide with a 3-pixel border &mdash; but check the <code style="font-family:'Courier New',monospace;">align</code> attribute again. The value is <code style="font-family:'Courier New',monospace;">"left"</code>, which floats the image to the <strong>left</strong> side of the page. This means the paragraph text flows down the <strong>right</strong> side &mdash; not the left.
+      </div>
+
+      <!-- WRONG: C -->
+      <div class="fb fb-bad fb-bad-c">
+        &#10007; <strong>Not quite.</strong> You have swapped the two attributes. <code style="font-family:'Courier New',monospace;">width="200"</code> sets the image to <strong>200 pixels wide</strong>, and <code style="font-family:'Courier New',monospace;">border="3"</code> sets the <strong>border thickness to 3 pixels</strong> &mdash; not the other way around. A 3-pixel-wide image would be invisible!
+      </div>
+
+      <!-- WRONG: D -->
+      <div class="fb fb-bad fb-bad-d">
+        &#10007; <strong>Not quite &mdash; two things need correcting.</strong> First, the <code style="font-family:'Courier New',monospace;">border="3"</code> attribute <em>does</em> add a visible solid 3-pixel border around the image. Second, <code style="font-family:'Courier New',monospace;">align="left"</code> floats the image to the left side so text wraps alongside it &mdash; it does not centre the image or push text below it. <code style="font-family:'Courier New',monospace;">align="center"</code> would do that instead.
+      </div>
+
+    </div>
+  </div><!-- end question card -->
+
+  <!-- Closing strip -->
+  <div style="border-left:4px solid #00796B;background:#e8f5e9;padding:13px 18px;border-radius:0 6px 6px 0;margin-top:28px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;font-style:italic;color:#00796B;line-height:1.6;margin:0;">
+      Well done for completing the Share Task! Be ready to discuss your answer &mdash; your teacher will go through the solution with the class.
+    </p>
+  </div>
+
+</div><!-- /padding -->
+</div><!-- /max-width -->
+</body>
+</html>
